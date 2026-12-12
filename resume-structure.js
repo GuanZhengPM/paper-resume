@@ -94,7 +94,9 @@
           const cells = body.find(x=>x.trim()).split(/\s*\|\|\s*/).map(x=>x.trim());
           if ([2, 3].includes(cells.length) && datePattern.test(plain(cells.at(-1)))) {
             if (entry && !entry.blocks.length && !entry.date) {
-              const role=cells.slice(0, -1).join(' · ');if(role)entry.subtitle = role;entry.date = cells.at(-1);
+              const role = cells.slice(0, -1).join(' · ');
+              if (role) entry.subtitle = [entry.subtitle, role].filter(Boolean).join(' · ');
+              entry.date = cells.at(-1);
             } else {
               entry = null;
               entry = push({kind:'entry', title:cells[0], ...(cells.length===3?{subtitle:cells[1]}:{}), date:cells.at(-1), blocks:[]});
@@ -110,9 +112,19 @@
       if (title) {
         entry = null;
         const content=stripStyle(title[1]),headingStyle=title[1].slice(content.length).trim();
-        const pieces = content.split(' | '), right = pieces.length > 1 ? pieces.pop() : '';
-        const left=pieces.join(' | ').split(' · '), name=left.shift();
-        entry = push({kind:'entry', title:name, ...(left.length?{subtitle:left.join(' · ')}:{}), ...(right?{[datePattern.test(plain(right))?'date':'location']:right}:{}), ...(headingStyle?{headingStyle}:{}), blocks:[]});
+        // Keep separators inside bold names and link labels within the title.
+        // Only the first outer dot and last outer pipe separate fields.
+        let dot = -1, pipe = -1;
+        for (const match of content.matchAll(/\*\*.*?\*\*|__.*?__|\[[^\]]*\]\([^)]*\)| [·|] /g)) {
+          if (match[0] === ' · ' && dot < 0) dot = match.index;
+          if (match[0] === ' | ') pipe = match.index;
+        }
+        const right = pipe < 0 ? '' : content.slice(pipe + 3);
+        const label = pipe < 0 ? content : content.slice(0, pipe);
+        const hasSubtitle = dot >= 0 && dot < label.length;
+        const name = hasSubtitle ? label.slice(0, dot) : label;
+        const subtitle = hasSubtitle ? label.slice(dot + 3) : '';
+        entry = push({kind:'entry', title:name, ...(subtitle?{subtitle}:{}), ...(right?{[datePattern.test(plain(right))?'date':'location']:right}:{}), ...(headingStyle?{headingStyle}:{}), blocks:[]});
         continue;
       }
       const bullet = /^(?:[-+*] |\d+[.)] )(.+)$/.exec(line);
@@ -147,7 +159,7 @@
         result+=(i?(adjacentParagraphs?'\n':'\n\n'):'')+render(blocks[i]);
       }return result;
     }
-    const strong = text => /\*\*/.test(text) ? text : '**' + text + '**';
+    const strong = text => /\*\*|^__.+__$/.test(text) ? text : '**' + text + '**';
     function render(block) {
       if (block.kind === 'paragraph' || block.kind === 'raw') return block.text;
       if (block.kind === 'list') return block.items.map((text,i)=>(block.ordered?(i+1)+'. ':'- ')+text.replace(/\n/g,'\n  ')).join('\n');

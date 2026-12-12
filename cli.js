@@ -108,7 +108,7 @@ async function main(argv) {
   },batch:{expectedRevision:'show 返回的 revision',operations:'按顺序执行；可用 --dry-run 预览'},content:require('./lib/content').schema,agentGuide:'AGENT_GUIDE.md'};
   if (command==='init' || command==='serve' && !fs.existsSync(file) && (options.input || options.template)) {
     if (fs.existsSync(file) && !options.force) core.fail('文档已存在；换一个文件名或明确使用 --force','DOCUMENT_EXISTS');
-    let input=options.template?require('./lib/templates').apply({markdown:''},options.template):{markdown:fs.readFileSync(path.join(ROOT,'示例简历.md'),'utf8'),settings:{}};
+    let input=options.template?require('./lib/templates').apply({markdown:''},options.template):require('./lib/templates').example('projects');
     if (options.input) input=/\.json$/i.test(options.input)?jsonInput(options.input):{markdown:fs.readFileSync(path.resolve(options.input),'utf8'),settings:{}};
     const previous=fs.existsSync(file)?store.load(file):null;
     const result=store.commit(file,input,previous?.revision || null);

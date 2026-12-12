@@ -20,3 +20,50 @@ test('bilingual layout preserves language boundaries and allows natural multi-pa
  let pages=0;for(const part of result.document.markdown.split(/^::: page$/m)){const single=await renderer.render(core.document({...result.document,markdown:part}));pages+=single.actualPages;}assert.equal(result.report.actualPages,pages);assert.ok(pages>=2);assert.equal(result.document.settings.fontSize,input.settings.fontSize);
  const prefix=path.resolve('tmp/tests',randomUUID(),'bilingual');const report=await renderer.render(result.document,{output:prefix});const parsed=await pdfText(fs.readFileSync(report.artifacts.pdf));assert.equal(parsed.pages,pages);assert.match(parsed.text,/Jack/);assert.match(parsed.text,/张三/);
 });
+
+const editorExperience = count => core.document({
+  markdown:'### **工作经历** {rule=on}\n\n#### **示例公司**\n::: row\n部门    产品经理 || 2024.01 - 至今\n:::\n' +
+    Array.from({length:count},()=>'- 负责复杂项目的数据收集标注训练与效果评测并交付可靠的产品能力').join('\n') + '\n',
+  settings:{...require('../template-profiles').internship.settings,templateId:'internship',fontFamily:'Segoe UI',marginTop:10}
+});
+
+test('editor action fits a two-page spill without changing Markdown, repeated clicks do not shrink type', {timeout:60000}, async()=>{
+  const input=editorExperience(60);
+  const normal=await layout(input);
+  assert.equal(normal.report.actualPages,2);
+  assert.equal(normal.document.settings.fontSize,input.settings.fontSize);
+  const prefix=path.resolve('tmp/tests',randomUUID(),'editor');
+  const fit=await layout(input,{mode:'editor',output:prefix});
+  assert.equal(fit.fits,true);
+  assert.equal(fit.report.actualPages,1);
+  assert.deepEqual(fit.report.overflow,[]);
+  assert.equal(fit.metrics.navigations,1);
+  assert.equal(fit.document.markdown,input.markdown);
+  assert.equal(fit.document.settings.targetPages,input.settings.targetPages);
+  assert.ok(Number(fit.document.settings.fontSize)>=9);
+  const pdf=await pdfText(fs.readFileSync(fit.report.artifacts.pdf));
+  assert.equal(pdf.pages,1);
+  assert.equal(pdf.text.match(/负责复杂项目/g)?.length,60);
+  const again=await layout(fit.document,{mode:'editor'});
+  assert.equal(again.report.actualPages,1);
+  assert.equal(again.document.settings.fontSize,fit.document.settings.fontSize);
+  assert.equal(again.document.markdown,input.markdown);
+});
+
+test('editor action keeps long content and explicit pagination without a forced one-page result', {timeout:60000}, async()=>{
+  for (const count of [85,180]){
+    const input=editorExperience(count);
+    const result=await layout(input,{mode:'editor'});
+    assert.ok(result.report.actualPages>=2);
+    assert.deepEqual(result.report.overflow,[]);
+    assert.equal(result.document.markdown,input.markdown);
+    assert.equal(result.document.settings.fontSize,input.settings.fontSize);
+    assert.equal(result.attempts.some(a=>a.kind==='editor-fit'),count===85);
+  }
+  const manual=core.document({markdown:'# 张三\n## 工作经历\n第一段。\n\n::: page\n\n# Jack\n## Experience\nSecond section.\n',settings:{...require('../template-profiles').bilingual.settings,templateId:'bilingual'}});
+  const result=await layout(manual,{mode:'editor'});
+  assert.equal(result.report.actualPages,2);
+  assert.deepEqual(result.report.overflow,[]);
+  assert.match(result.document.markdown,/第一段。\s+::: page\s+[\s\S]*Second section\./);
+  assert.equal(result.document.settings.fontSize,manual.settings.fontSize);
+});

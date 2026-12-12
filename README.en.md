@@ -27,7 +27,7 @@ npm install
 npm start
 ```
 
-Open [the local page](http://127.0.0.1:8765/index.html). No account is needed. The server listens only on localhost and shows the template gallery when no resume exists. A document is saved after creating or uploading a resume. To use another port:
+Open [the local page](http://127.0.0.1:8765/index.html). No account is needed. The server listens on localhost and opens the template gallery if the library is empty. To use another port, run the following command.
 
 ```sh
 node cli.js serve --file resume.paper.json --port 8766
@@ -47,7 +47,7 @@ Run `node cli.js install-agent` in this repository to install the `paper-resume`
 
 Upload a resume and ask to import it. The host agent reviews the source, repairs reading order and broken paragraphs, maps experience fields, applies a chosen template, verifies the PDF, and opens the editable document. The CLI exposes `intake`, `import --structure`, `show --structured`, and revision-checked block edits. Manual and AI edits share the current Markdown document. No additional model API is needed.
 
-Browser uploads automatically repair common line breaks and apply template presets, but do not invoke the host model. Use Codex for scans, complex columns, and image text. Templates allow natural pagination; one-page fitting is explicit. Originals and previous versions remain local.
+Browser imports repair common line breaks and apply template presets. If a PDF gains a page, the layout engine tries to restore the original page count within readability limits. Originals and previous versions remain local.
 
 ## Content optimization
 
@@ -69,15 +69,23 @@ Uploading in the browser imports and lays out the resume; it does not automatica
 
 With no resumes, the app opens the home page. Otherwise a link without a resume ID restores the last edited resume. The brand and logo return to home from the editor and are inactive on home. Starting the server does not create a sample resume.
 
-The gallery offers work/projects, internships/campus activities, research/publications, and Chinese/English samples. Select a template and start with the sample or upload an existing resume. Each creation makes a separate document. Templates arrange real sections and apply typography, margins, and entry layout; manual customization remains available.
+The gallery offers work/projects, internships/campus activities, research/publications, and Chinese/English samples. Click a sample to edit it immediately, choose “从头写” to open an outline, or import an existing resume. An upload uses your own text. Replace all example content before exporting. Each creation makes a separate document.
 
-Uploads accept text-based PDF, DOCX, Markdown, TXT, and this tool's JSON documents, up to 25MB. Convert older `.doc` files to `.docx` first. Check imported content, especially multi-column reading order and Word text boxes. There is no built-in OCR; an agent or user must transcribe scans. An unambiguous small header portrait is imported automatically from PDF or DOCX; other images and ambiguous layouts need review.
+Open the [interactive sample](http://127.0.0.1:8765/?view=try) to see the paginated PDF. Viewing or exporting a sample leaves the library unchanged. The first change to the text, style or title creates an independent resume. Further edits save automatically. Use the top-left arrow to return home and find the document under 最近编辑.
+
+The interface follows the system color scheme until you select a theme using the moon or sun in the top bar. The browser remembers the selection. The PDF and printed page retain their original colors.
+
+Click visible text to edit a line. Click a matching passage on the preview to find its source. Switch to Markdown for cross-paragraph edits. In the style panel, a new template is only applied after confirmation. The “插入” toolbar applies formatting to selected lines or inserts editable examples at the cursor. Use “撤销” to undo a change. Drag the divider or use the arrow keys to resize the panes. Double-click the divider to restore its default position. On small screens, switch between editing and PDF preview.
+
+Upload a PDF, DOCX, Markdown, TXT or JSON file up to 25 MB. JSON accepts native project documents and plain-text profiles in `candidate_inputs.profile`. The importer ignores job filters and other request metadata. Convert older `.doc` files to `.docx` first.
+
+PDF pages with a text layer use local PDF.js character maps. On macOS with Swift and Vision, image-only pages use local OCR. First use can take tens of seconds while the helper compiles. Check names, contact details, numbers, photos and multi-column reading order. On other systems, provide a searchable PDF or transcribe the scanned pages first.
 
 The editor is on the left and the PDF on the right. One Enter inserts a line break; two leave a blank line. Select text to apply bold, italic, underline, or a link, or use Markdown. Images can be PNG, JPEG, or WebP up to 2MB. Portraits go at the top right; logos can be attached to a heading.
 
-The style panel adjusts fonts, line height, margins, and spacing. Automatic layout removes excess blank lines and adjusts type size and spacing, including on short documents. A one-page compression button appears when the resume exceeds one page. If it cannot fit within the minimum sizes and margins, the operation reports failure and keeps the original content.
+The style panel adjusts fonts, line height, margins and spacing. 一键排版 automatically balances the page and tries to fit a short overflow on one page. It preserves longer documents, explicit page breaks and separate language sections.
 
-The document name defaults to its first heading, normally the person's name. Click the top name to rename a version. Explicit names remain unchanged when the content's name changes. The header, sidebar, and PDF download share the same name. Use the sidebar to switch or create versions.
+The title defaults to the first heading, usually the person’s name. Click it to edit, then press Enter or click elsewhere to confirm. Escape cancels. A custom title persists when you change the text and appears in the sidebar and PDF filename.
 
 Changes save automatically; browser drafts are restored after refresh. Concurrent CLI/browser edits are checked for conflicts and unsaved drafts are retained. The first PDF starts a background browser; later requests reuse its page and cached results.
 

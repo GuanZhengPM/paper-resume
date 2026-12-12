@@ -50,3 +50,43 @@ test('startup preserves unsynced drafts, accepts clean remote edits, and detects
   assert.equal(state.markdown,scenario.accept?scenario.remote:scenario.local);
  }
 });
+
+test('an in-flight poll must not replace a partially composed line',async()=>{
+ let state=core.document({markdown:'# 张三'}),composing=false,poll,resolve,first=true;
+ const context=vm.createContext({PaperCore:core,setInterval:fn=>{poll=fn;return 0;},clearInterval(){},setTimeout(){},fetch:async()=>{
+  if(first){first=false;return {ok:true,json:async()=>({...state,revision:'r0'})};}
+  return await new Promise(done=>{resolve=()=>done({ok:true,json:async()=>({...core.document({markdown:'# 外部修改'}),revision:'r1'})});});
+ }});
+ vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../document-sync.js'),'utf8'),context);
+ const sync=context.createDocumentSync({getState:()=>state,applyState:doc=>{state=core.document(doc);},isComposing:()=>composing,onStatus(){},onConflict(){}});
+ await sync.start();
+ const inFlight=poll();
+ composing=true;resolve();await inFlight;
+ assert.equal(state.markdown,'# 张三');assert.equal(sync.getRevision(),'r0');
+ composing=false;const next=poll();resolve();await next;
+ assert.equal(state.markdown,'# 外部修改');sync.stop();
+});
+
+test('a lost creation response followed by more typing advances the revision without replacing the editor',async()=>{
+ let state=core.document({markdown:'# 张三'}),poll,writes=[],applyCount=0,synced=[];
+ let remote={...state,unsaved:true,revision:'sample'};
+ const context=vm.createContext({PaperCore:core,setInterval:fn=>{poll=fn;return 0;},clearInterval(){},fetch:async(url,options)=>{
+  if (options?.method==='PUT') {
+   const body=JSON.parse(options.body);
+   writes.push(body.expectedRevision);
+   remote={...body.document,revision:'r'+writes.length};
+   if(writes.length===1) throw new Error('connection lost');
+  }
+  return {ok:true,json:async()=>remote};
+ }});
+ vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../document-sync.js'),'utf8'),context);
+ const sync=context.createDocumentSync({getState:()=>state,applyState:()=>applyCount++,onSynced:doc=>synced.push(doc.revision),onConflict(){},onStatus(){}});
+ await sync.start(remote);
+ state=core.document({markdown:'# 李四'});sync.markDirty();await sync.flush();
+ state=core.document({markdown:'# 李四\n完整内容'});sync.markDirty();await poll();
+ assert.equal(remote.markdown,state.markdown);
+ assert.deepEqual(writes,['sample','r1']);
+ assert.deepEqual(synced,['sample','r1','r2']);
+ assert.equal(applyCount,1);
+ assert.equal(sync.getRevision(),'r2');
+});

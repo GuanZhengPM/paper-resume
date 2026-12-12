@@ -1,13 +1,255 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>纸页简历</title><link rel="stylesheet" href="resume.css"><link rel="stylesheet" href="styles.css?v=20261114-1"><script src="vendor/marked.js" defer></script><script src="text-style.js" defer></script><script src="resume-structure.js" defer></script><script src="template-profiles.js" defer></script><script src="resume-core.js?v=20261004-11" defer></script><script src="resume-renderer.js" defer></script><script src="document-sync.js?v=20261004-11" defer></script><script src="image-drag.js" defer></script><script src="app.js?v=20261114-1" defer></script></head><body>
-<header class="topbar"><button id="sidebar-toggle" class="icon-button" aria-label="我的简历" aria-expanded="false">☰</button><span id="home-button" class="brand"><img class="brand-logo" src="templates/portrait.png" alt="" aria-hidden="true">纸页简历</span><button id="document-name" title="重命名简历" hidden></button><div class="top-actions" id="editor-actions" hidden><span id="save-status" role="status"></span><button id="layout-toggle">样式设置</button><button id="smart-layout">一键排版</button><button id="pdf-download" class="primary">导出 PDF</button></div></header>
-<aside id="sidebar" hidden><div class="sidebar-heading">我的简历<button id="sidebar-close" aria-label="收起侧栏">×</button></div><button id="new-resume" class="new-button">＋ 新建简历</button><div id="resume-list"></div></aside>
-<main id="home-view"><div class="home-heading"><h1>从模板开始</h1><p>选择模板，上传简历后自动整理内容与排版</p></div><div id="template-gallery" class="template-gallery"></div></main>
-<main id="edit-view" hidden><section class="editor-panel"><div class="editor-heading"><span></span><div class="format-actions"><button data-format="bold" title="加粗所选文字" aria-label="加粗"><b>B</b></button><button data-format="italic" title="斜体所选文字" aria-label="斜体"><i>I</i></button><button data-format="underline" title="下划线所选文字" aria-label="下划线"><u>U</u></button><button id="link-open" title="插入超链接" aria-label="超链接">链接</button><button id="image-open" title="插入照片或标志">图片</button></div></div><textarea id="editor" aria-label="简历 Markdown" spellcheck="false"></textarea></section><section class="preview-panel"><div class="preview-heading"><span>预览</span><div><span id="preview-status" role="status"></span><button id="image-reset-position" hidden>恢复自动位置</button><button id="fit-one" hidden>压成一页</button></div></div><div id="pdf-pages" class="pdf-pages"></div></section></main>
-<aside id="layout-panel" hidden><div class="sidebar-heading">样式设置<button id="layout-close" aria-label="关闭样式设置">×</button></div><label>模板<select id="template-select"><option value="">自定义</option><option value="projects">工作与项目</option><option value="internship">实习与校园</option><option value="academic">科研与论文（英文）</option><option value="research">科研与论文（中文）</option><option value="bilingual">中英双语</option></select></label><label>字体<select data-setting="fontFamily"><option value="serif">思源宋体</option><option value="sans">思源黑体</option><option value="yahei">微软雅黑</option><option value="times">Times New Roman</option><option value="arial">Arial</option><option value="calibri">Calibri</option><option value="simsun">宋体</option><option value="kaiti">楷体</option><option value="fangsong">仿宋</option><option value="custom">本地字体…</option></select></label><label id="custom-font-field" hidden>本地字体<input id="custom-font-name" maxlength="80" placeholder="例如 Segoe UI"></label><label>字号<input data-setting="fontSize" type="number" min="8" max="36" step="any"></label><label>行距<input data-setting="lineHeight" type="number" min="1" max="2" step="0.05"></label><div class="margin-fields"><label>上边距<input data-setting="marginTop" type="number" min="6" max="30" step="1"></label><label>下边距<input data-setting="marginBottom" type="number" min="6" max="30" step="1"></label><label>左右边距<input data-setting="marginHorizontal" type="number" min="8" max="30" step="1"></label><label>公司间距<input data-setting="experienceGap" type="number" min="0" max="15" step="0.5"></label><label>部门/岗位间距<input data-setting="roleGap" type="number" min="0" max="10" step="0.25"></label><label>段落间距<input data-setting="experienceInner" type="number" min="0" max="6" step="0.25"></label></div><label>照片高度（mm）<input data-setting="photoHeight" type="number" min="8" max="65" step="any" placeholder="自动适应页头"></label><span class="unit-label">边距与间距单位：mm</span></aside>
-<dialog id="rename-dialog"><form id="rename-form"><div class="dialog-heading"><h2>重命名简历</h2><button id="rename-close" type="button" aria-label="关闭">×</button></div><input id="rename-name" aria-label="简历名称" maxlength="80" required><button type="submit" class="primary">保存</button></form></dialog>
-<dialog id="create-dialog"><form id="create-form"><div class="dialog-heading"><h2 id="create-title">使用模板</h2><button id="create-close" type="button" aria-label="关闭">×</button></div><label>简历名称<input id="resume-name" maxlength="80" placeholder="默认使用姓名，可自定义"></label><label>上传已有简历<input id="resume-file" type="file" accept=".pdf,.docx,.md,.txt,.json"></label><span class="small-hint">PDF、Word、Markdown；不上传则从模板开始</span><p id="bilingual-hint" class="small-hint" hidden>已有双语内容直接排版；单语转双语会发送至配置的翻译服务；未配置时可由宿主 agent 翻译。</p><button id="create-submit" class="primary" type="submit">确定</button></form></dialog>
-<dialog id="link-dialog"><form id="link-form"><div class="dialog-heading"><h2>插入超链接</h2><button id="link-close" type="button" aria-label="关闭">×</button></div><label>显示文字<input id="link-text" required></label><label>链接地址<input id="link-url" placeholder="https://" required></label><button class="primary" type="submit">插入</button></form></dialog>
-<dialog id="image-dialog"><form id="image-form"><div class="dialog-heading"><h2>插入图片</h2><button id="image-close" type="button" aria-label="关闭">×</button></div><select id="image-kind" aria-label="图片用途"><option value="photo">证件照 · 右上角</option><option value="logo">公司 / 学校logo</option><option value="qr">二维码</option></select><select id="image-position" aria-label="插入位置" hidden><option value="">左上角</option></select><label>图片<input id="image-file" type="file" accept="image/png,image/jpeg,image/webp" required></label><button class="primary" type="submit">插入</button></form></dialog>
-<div id="sync-conflict" class="notice" hidden>有未同步的修改。<button id="draft-download">保存草稿</button><button id="sync-load">载入文件版本</button></div><div id="notice" class="notice" role="status" hidden></div>
-<article id="resume" class="paper measurement-paper" aria-hidden="true"></article><style id="print-settings"></style>
-</body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>纸页简历</title>
+  <script>
+    // Select the interface palette before first paint, independently of résumé templates.
+    (() => {
+      if (new URLSearchParams(location.search).get('view') === 'render') return;
+      const key = 'paper-resume-ui-theme';
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      let choice;
+      try { choice = localStorage.getItem(key); } catch {}
+      function apply() {
+        const dark = choice === 'dark' || (choice !== 'light' && system.matches);
+        document.documentElement.dataset.uiTheme = dark ? 'dark' : 'light';
+        const button = document.getElementById('theme-toggle');
+        if (!button) return;
+        button.title = dark ? '切换到浅色模式' : '切换到深色模式';
+        button.setAttribute('aria-label', button.title);
+      }
+      apply();
+      system.addEventListener('change', apply);
+      window.addEventListener('storage', event => {
+        if (event.key !== key && event.key !== null) return;
+        choice = event.newValue;
+        apply();
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        apply();
+        document.getElementById('theme-toggle').onclick = () => {
+          choice = document.documentElement.dataset.uiTheme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem(key, choice); } catch {}
+          apply();
+        };
+      });
+    })();
+  </script>
+  <link rel="icon" href="templates/panda.svg">
+  <link rel="stylesheet" href="resume.css">
+  <link rel="stylesheet" href="styles.css?v=20261212j">
+  <script src="vendor/marked.js" defer></script>
+  <script src="text-style.js" defer></script>
+  <script src="resume-structure.js" defer></script>
+  <script src="template-profiles.js" defer></script>
+  <script src="resume-core.js?v=20261212j" defer></script>
+  <script src="resume-renderer.js" defer></script>
+  <script src="document-sync.js?v=20261212j" defer></script>
+  <script src="image-drag.js?v=20261212j" defer></script>
+  <script src="plain-text.js?v=20261212j" defer></script>
+  <script src="visual-editor.js?v=20261212j" defer></script>
+  <script src="preview-locate.js?v=20261212j" defer></script>
+  <script src="writing.js?v=20261212j" defer></script>
+  <script src="workspace.js?v=20261212j" defer></script>
+  <script src="app.js?v=20261212j" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 10h18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 12h9m4 0h3M4 18h2m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="magic" viewBox="0 0 24 24"><path d="m3 18 12-12 3 3L6 21Zm9-9 3 3M6 3v5M3.5 5.5h5M18 14v6m-3-3h6M19 2v3m-1.5-1.5h3"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1Zm10-10 4 4"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-5-1 3-3a4.25 4.25 0 1 1 6 6l-3 3m-8-4-3 3a4.25 4.25 0 1 0 6 6l3-3"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="fit-width" viewBox="0 0 24 24"><path d="M3 5v14m18-14v14M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/><path d="M17 3v5m-2.5-2.5h5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  </svg>
+  <header class="topbar">
+    <span id="home-button" class="brand">
+      <span class="back" aria-hidden="true"><svg><use href="#arrow"/></svg><span>返回</span></span>
+      <picture><source srcset="templates/panda.svg" type="image/svg+xml"><img class="brand-logo" src="templates/portrait.png" alt=""></picture>
+      <span id="brand-name">纸页简历</span>
+    </span>
+    <button id="sidebar-toggle" class="quiet" aria-label="我的简历" title="我的简历" aria-expanded="false" aria-controls="sidebar" hidden><svg><use href="#folder"/></svg><span>我的简历</span></button>
+    <div id="document-title" hidden>
+      <input id="rename-name" aria-label="简历名称" autocomplete="off" maxlength="80" hidden>
+      <button id="document-name" title="重命名简历"></button><svg aria-hidden="true"><use href="#pen"/></svg>
+    </div>
+    <span id="save-status" role="status"></span>
+    <button type="button" id="theme-toggle" class="icon-button" aria-label="切换明暗外观">
+      <svg class="moon" aria-hidden="true"><use href="#moon"/></svg>
+      <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+    </button>
+    <div class="top-actions" id="editor-actions" hidden>
+      <button id="layout-toggle" title="样式设置" aria-label="样式设置" aria-controls="layout-panel" aria-expanded="false"><svg><use href="#adjust"/></svg><span>样式设置</span></button>
+      <button id="smart-layout" aria-label="一键排版" title="自动调整字号、间距和分页"><svg><use href="#magic"/></svg><span>一键排版</span></button>
+      <button id="pdf-download" class="primary"><svg><use href="#download"/></svg><span>导出 PDF</span></button>
+    </div>
+  </header>
+
+  <aside id="sidebar" aria-label="我的简历" hidden>
+    <div class="sidebar-heading"><h2>我的简历</h2><button id="sidebar-close" class="icon-button" aria-label="收起侧栏"><svg><use href="#close"/></svg></button></div>
+    <button id="new-resume" class="primary"><svg><use href="#plus"/></svg>新建简历</button>
+    <div id="resume-list"></div>
+  </aside>
+
+  <main id="home-view">
+    <div class="home-content">
+      <section class="welcome">
+        <div>
+          <h1>新建简历<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 0h4v6H9zM16 8h3V5h3V2h-4v3h-2zM18 12h6v4h-6z"/></svg></h1>
+          <div class="import-actions">
+            <button id="import-open" class="primary" disabled><svg><use href="#upload"/></svg>导入简历</button>
+            <button id="tour-open"><svg><use href="#pen"/></svg><span>从头写</span></button>
+          </div>
+        </div>
+        <img class="desk" src="templates/panda-desk.png" alt="" width="1983" height="793" loading="lazy">
+      </section>
+      <section aria-labelledby="templates-title">
+        <div class="section-heading"><h2 id="templates-title">简历模板</h2></div>
+        <div id="template-gallery" class="template-gallery"></div>
+      </section>
+      <section id="recent" hidden>
+        <div class="section-heading"><h2>最近编辑</h2></div>
+        <div id="recent-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <main id="edit-view" data-pane="write" hidden>
+    <div class="pane-switch" role="group" aria-label="切换视图">
+      <button id="show-write" aria-pressed="true" aria-controls="write-panel">编辑</button>
+      <button id="show-preview" aria-pressed="false" aria-controls="preview-panel">PDF 预览</button>
+    </div>
+    <section class="editor-panel" id="write-panel" aria-label="编辑简历">
+      <div class="toolstrip">
+        <button id="syntax-open" class="quiet" aria-controls="format-shelf" aria-expanded="false"><svg><use href="#plus"/></svg>插入<svg><use href="#chevron"/></svg></button>
+        <div class="editor-heading">
+          <div class="format-actions" role="group" aria-label="文字格式">
+            <button data-format="bold" title="选中文字后加粗 (⌘/Ctrl B)" aria-label="加粗"><b>B</b></button>
+            <button data-format="italic" title="选中文字后设为斜体 (⌘/Ctrl I)" aria-label="斜体"><i>I</i></button>
+            <button data-format="underline" title="选中文字后加下划线 (⌘/Ctrl U)" aria-label="下划线"><u>U</u></button>
+            <button id="link-open" title="插入超链接 (⌘/Ctrl K)" aria-label="超链接"><svg><use href="#link"/></svg><span>链接</span></button>
+            <button id="image-open" aria-label="插入图片" title="插入照片、标志或二维码"><svg><use href="#photo"/></svg><span>图片</span></button>
+          </div>
+        </div>
+        <div class="editor-tools">
+          <span id="format-feedback" role="status" class="sr-only"></span>
+          <button id="undo-format" class="icon-button" aria-label="撤销" title="撤销" hidden><svg aria-hidden="true"><use href="#undo"/></svg></button>
+          <button id="source-toggle" class="icon-button" type="button" aria-pressed="false" title="切换到 Markdown" aria-label="切换到 Markdown"><svg aria-hidden="true"><use href="#code"/></svg></button>
+        </div>
+      </div>
+      <div id="format-shelf" hidden aria-label="插入简历内容">
+        <div id="format-options" role="group" aria-label="简历格式"></div>
+        <p id="format-help" aria-live="polite"></p>
+      </div>
+      <div id="visual-editor" role="group" aria-label="简历正文" spellcheck="false"></div>
+      <textarea id="editor" hidden aria-label="简历 Markdown" spellcheck="false" placeholder="在这里输入简历内容…"></textarea>
+    </section>
+    <div id="divider" role="separator" tabindex="0" aria-label="调整编辑区宽度" aria-orientation="vertical" aria-controls="write-panel" aria-valuemin="28" aria-valuemax="68" aria-valuenow="42" title="拖动或用方向键调整宽度，双击复位"></div>
+    <section class="preview-panel" id="preview-panel" aria-label="PDF 预览">
+      <button id="page-fit" class="icon-button" aria-pressed="false" title="整页查看" aria-label="整页查看"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      <button id="image-reset-position" hidden>恢复自动位置</button>
+      <div class="preview-actions">
+        <span id="preview-status" role="status"></span>
+        <button id="preview-retry" hidden>重试</button>
+      </div>
+      <div id="pdf-pages" class="pdf-pages" role="region" aria-label="简历 PDF 页面" tabindex="0"></div>
+      <div id="template-pages" class="pdf-pages" role="region" aria-label="新模板预览" hidden></div>
+    </section>
+  </main>
+
+  <aside id="layout-panel" aria-label="样式设置" hidden>
+    <div class="sidebar-heading"><h2>样式设置</h2><button id="layout-close" class="icon-button" aria-label="关闭样式设置"><svg><use href="#close"/></svg></button></div>
+    <section>
+      <label>模板<select id="template-select"><option value="">自定义</option><option value="projects">工作与项目</option><option value="internship">实习与校园</option><option value="academic">科研与论文（英文）</option><option value="research">科研与论文（中文）</option><option value="bilingual">中英双语</option></select></label>
+      <div id="template-review" hidden>
+        <span id="template-status" role="status"></span>
+        <div><button id="template-cancel">取消</button><button id="template-apply" class="primary">应用模板</button></div>
+      </div>
+      <label>字体<select data-setting="fontFamily"><option value="serif">思源宋体</option><option value="sans">思源黑体</option><option value="yahei">微软雅黑</option><option value="times">Times New Roman</option><option value="arial">Arial</option><option value="calibri">Calibri</option><option value="simsun">宋体</option><option value="kaiti">楷体</option><option value="fangsong">仿宋</option><option value="custom">本地字体…</option></select></label>
+      <label id="custom-font-field" hidden>本地字体<input id="custom-font-name" maxlength="80" placeholder="例如 Segoe UI"></label>
+      <div class="field-row">
+        <label>字号 (pt)<input data-setting="fontSize" type="number" min="8" max="36" step="any"></label>
+        <label>行距<input data-setting="lineHeight" type="number" min="1" max="2" step="any"></label>
+      </div>
+    </section>
+    <details id="spacing-options">
+    <summary>间距与页边距</summary>
+    <section>
+      <h3>内容间距 <span>mm</span></h3>
+      <div class="field-row">
+        <label>公司<input data-setting="experienceGap" type="number" min="0" max="15" step="any"></label>
+        <label>部门 / 岗位<input data-setting="roleGap" type="number" min="0" max="10" step="any"></label>
+        <label>段落<input data-setting="experienceInner" type="number" min="0" max="6" step="any"></label>
+      </div>
+    </section>
+    <section>
+      <h3>页边距 <span>mm</span></h3>
+      <div class="field-row">
+        <label>上边距<input data-setting="marginTop" type="number" min="6" max="30" step="any"></label>
+        <label>下边距<input data-setting="marginBottom" type="number" min="6" max="30" step="any"></label>
+        <label>左右边距<input data-setting="marginHorizontal" type="number" min="8" max="30" step="any"></label>
+      </div>
+    </section>
+    </details>
+    <section id="photo-options"><label>照片高度 (mm)<input data-setting="photoHeight" type="number" min="8" max="65" step="any" placeholder="自动适应页头"></label></section>
+  </aside>
+
+  <dialog id="create-dialog" aria-labelledby="create-title">
+    <div class="create-layout">
+      <div class="sample-panel">
+        <a id="sample-large" target="_blank" rel="noopener noreferrer" title="放大样张" aria-label="放大样张">
+          <img id="sample-image" alt="模板样张"><svg aria-hidden="true"><use href="#expand"/></svg>
+        </a>
+        <button id="sample-switch" type="button" hidden>查看英文页</button>
+      </div>
+      <form id="create-form">
+        <div class="dialog-heading"><h2 id="create-title">导入简历</h2><button id="create-close" type="button" class="icon-button" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+        <label>简历模板<select id="create-template"></select></label>
+        <label>简历名称<input id="resume-name" maxlength="80" placeholder="默认使用姓名"></label>
+        <div>
+          <label class="file-field" id="file-field"><svg><use href="#upload"/></svg><span id="file-caption">选择文件或拖放至此</span><input id="resume-file" required type="file" accept=".pdf,.docx,.md,.txt,.json" aria-label="上传简历" aria-describedby="file-hint"></label>
+          <div class="file-meta"><span id="file-hint">PDF、DOCX、MD、TXT、JSON · 最大 25 MB</span><button type="button" id="clear-file" hidden>移除</button></div>
+        </div>
+        <p id="bilingual-hint" hidden>单语简历将发送至你配置的翻译服务。</p>
+        <button id="create-submit" class="primary" type="submit">导入</button>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="link-dialog" aria-labelledby="link-title"><form id="link-form">
+    <div class="dialog-heading"><h2 id="link-title">插入超链接</h2><button id="link-close" type="button" class="icon-button" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <label>显示文字<input id="link-text" required></label><label>链接地址<input id="link-url" placeholder="https://" required></label>
+    <button class="primary" type="submit">插入链接</button>
+  </form></dialog>
+  <dialog id="image-dialog" aria-labelledby="image-title"><form id="image-form">
+    <div class="dialog-heading"><h2 id="image-title">插入图片</h2><button id="image-close" type="button" class="icon-button" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <label>图片用途<select id="image-kind"><option value="photo">证件照 · 右上角</option><option value="logo">公司 / 学校标志</option><option value="qr">二维码</option></select></label>
+    <select id="image-position" aria-label="插入位置" hidden><option value="">左上角</option></select>
+    <label>图片文件<input id="image-file" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+    <small>PNG、JPEG、WebP · 最大 2 MB</small>
+    <button class="primary" type="submit">插入图片</button>
+  </form></dialog>
+  <dialog id="translation-dialog" aria-labelledby="translation-title"><form method="dialog">
+    <h2 id="translation-title">切换到中英双语</h2>
+    <p>单语简历将发送至你配置的翻译服务。未配置时保留原文。</p>
+    <div class="dialog-actions"><button value="cancel" autofocus>取消</button><button value="apply" class="primary">继续预览</button></div>
+  </form></dialog>
+  <div id="sync-conflict" class="notice" role="alert" hidden>文件与本机草稿有不同修改。<button id="draft-download">保存草稿</button><button id="sync-load">载入文件版本</button></div>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <article id="resume" class="paper measurement-paper" aria-hidden="true"></article>
+  <style id="print-settings"></style>
+</body>
+</html>
