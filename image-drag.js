@@ -31,5 +31,18 @@ window.PaperImageDrag={create({panel,reset,onBegin,onEnd,onMove,onError}){
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&drag){event.preventDefault();finish(true);}});
  panel.addEventListener('keydown',event=>{const button=event.target.closest('.preview-image');if(!button||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)||drag)return;event.preventDefault();if(!onBegin(revision))return;select(button);const step=event.shiftKey?5:1,box={...button._box},surface=button.parentElement;box.x=Math.max(0,Math.min(box.x+(event.key==='ArrowLeft'?-step:event.key==='ArrowRight'?step:0),Number(surface.dataset.width)-box.width));box.y=Math.max(0,Math.min(box.y+(event.key==='ArrowUp'?-step:event.key==='ArrowDown'?step:0),Number(surface.dataset.height)-box.height));position(button,box);save(button,{page:box.page,x:box.x,y:box.y});});
  reset.addEventListener('click',()=>{if(selected&&onBegin(revision))save(selected,null);});
- return {setRevision:value=>{revision=value;},isDragging:()=>Boolean(drag),install(images,rev){select(null);revision=rev;for(const item of images){const button=document.createElement('button');button.type='button';button.className='preview-image';button.dataset.imageId=item.id;button.dataset.kind=item.kind;button.title='拖动移动'+item.kind+'，拖动四角缩放；方向键微调，Esc 取消';button.setAttribute('aria-label','移动'+item.kind);const image=document.createElement('img');image.src=item.data;image.alt='';image.draggable=false;button.append(image);for(const corner of ['nw','ne','sw','se']){const handle=document.createElement('span');handle.className='image-resize-handle handle-'+corner;handle.dataset.resize=corner;handle.title='等比例缩放';handle.setAttribute('aria-hidden','true');button.append(handle);}position(button,item);button.addEventListener('focus',()=>select(button));}}};
+ return {setRevision:value=>{revision=value;},isDragging:()=>Boolean(drag),install(images,rev){
+  // A PDF repaint replaces the buttons. Installing an empty list on document switch clears selection.
+  const selectedId=selected?.dataset.imageId;
+  let replacement=null;
+  revision=rev;
+  for(const item of images){
+   const button=document.createElement('button');button.type='button';button.className='preview-image';button.dataset.imageId=item.id;button.dataset.kind=item.kind;button.title='拖动移动'+item.kind+'，拖动四角缩放；方向键微调，Esc 取消';button.setAttribute('aria-label','移动'+item.kind);
+   const image=document.createElement('img');image.src=item.data;image.alt='';image.draggable=false;button.append(image);
+   for(const corner of ['nw','ne','sw','se']){const handle=document.createElement('span');handle.className='image-resize-handle handle-'+corner;handle.dataset.resize=corner;handle.title='等比例缩放';handle.setAttribute('aria-hidden','true');button.append(handle);}
+   position(button,item);button.addEventListener('focus',()=>select(button));
+   if(button.parentElement&&button.dataset.imageId===selectedId)replacement=button;
+  }
+  select(replacement);
+ }};
 }};

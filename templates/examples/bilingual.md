@@ -1,6 +1,6 @@
 ::: center
 # 张三
-产品经理 · AI应用与开发者工具
+产品经理 · AI 应用与开发者工具
 13800000000 | hello@example.com | github.com/example
 :::
 
@@ -10,30 +10,44 @@
 ::: row
 开发者体验团队 · 产品经理 || 2023.07 - 至今
 :::
-- **产品规划**：围绕企业知识检索与研发协作场景，负责需求发现、路线图规划和版本交付；访谈不同规模团队，梳理权限管理、信息溯源与反馈闭环，推动产品从试点走向常态化使用。围绕不同团队的知识来源、使用频率和协作流程梳理需求差异，明确首个版本的核心任务与后续范围，记录方案取舍及上线后的反馈。
-- **AI应用**：设计检索增强问答、文档摘要与任务助手，联合算法团队建立覆盖准确性、时延和可解释性的评测集；结合真实反馈定位失败案例，优化召回策略、提示词与引用展示。
-- **交付协作**：协调研发、设计和客户成功团队，拆解版本目标与验收标准；建立上线检查、问题分级和周度复盘机制，沉淀需求模板、产品文档及使用培训材料。
-- **企业推广**：组织试点团队的上线培训与使用回访，整理知识库接入、权限配置和管理员交接流程；跟踪首次使用、持续使用与问题解决情况，将常见疑问转化为帮助文档和产品改进任务，支持新团队独立完成部署与日常维护。
+- **需求调研**　访谈 6 个研发团队的 32 名工程师，请他们重现最近一次查找内部文档的过程。在记录的 90 次查询中，核对接口版本最耗时，首版因此优先支持按版本检索。
+- **检索评测**　从技术支持工单整理出 480 个问题，请文档维护者逐条标注答案出处。按产品版本过滤候选文档后，前 5 条结果中包含正确出处的比例从 72% 提高到 86%。
+- **引用设计**　将答案末尾的参考链接改为逐句标注，点击可查看对应原文和更新时间。24 名工程师参加对照测试，核实一条结论的中位耗时从 74 秒降至 41 秒。
+- **权限管理**　与工程团队梳理共享文档、受限目录和过期授权的访问规则。为每次上线增加 36 项权限回归测试，覆盖撤销访问后搜索结果仍展示旧摘要等情况。
+- **企业推广**　为试点团队设计知识库接入向导，加入索引进度、失败原因和单文件重试。首批 18 个团队中有 15 个无需技术支持即可完成从授权到首次检索的全过程。
 
 ### **苹果 Apple**
 ::: row
 服务产品团队 · 产品实习生 || 2022.09 - 2023.06
 :::
-- **用户研究**：分析新用户在注册、首次体验与订阅流程中的行为，结合访谈和可用性测试识别阻碍；输出用户旅程、问题优先级和交互改进方案，跟进设计评审与开发验收。
-- **数据分析**：搭建核心漏斗与留存看板，拆分不同来源、设备和用户群的行为差异；参与实验方案制定与效果复盘，将数据结论转化为可执行的产品迭代建议。
+- **用户研究**　观察 16 名新用户开通试用的过程，其中 11 人在付款确认页返回查看首次扣款日期。据此设计订阅时间线，在确认操作前展示试用到期日与首笔费用。
+- **实验分析**　与数据团队开展为期 4 周的随机对照实验。展示订阅时间线后，试用开通率从 41% 升至 46%，试用首日取消率保持在 3%。
+- **数据质量**　用 SQL 核对客户端点击与服务端订单，发现弱网下重复上报导致部分设备试用开通量虚高。改用订单编号去重，并在周报中补齐过去 8 周的修正数据。
 
 ## 个人项目
 
-### **开源效率工具**
+### **开源笔记工具**
 ::: row
-个人开发 · TypeScript / Python || 2024.01 - 至今
+独立开发 · TypeScript / Python || 2024.01 - 至今
 :::
-- 设计并实现个人信息整理工具，支持任务记录、全文搜索、标签管理与自动归档；提供命令行和网页入口，方便用户在不同工作流中快速记录并查找信息。
-- 增加批量导入、数据备份和插件接口，编写快速上手文档与示例；通过社区反馈修复边界问题，完善自动化检查和版本发布流程。[GitHub](https://github.com/example)
+- 开发共用本地索引的命令行工具与网页编辑器，支持按标签、日期和原文片段查找 Markdown 笔记。改用增量索引后，10,000 篇笔记的启动时间从 8.2 秒降到 1.4 秒。
+- 设计批量导入预览，在写入前列出同名文件和失效链接。为导入操作生成可撤销记录，用户可以单独恢复被覆盖的笔记，同时保留导入后新增的文件。
+- 根据社区反馈补充 42 个自动化测试，覆盖跨平台路径、中文文件名和嵌套目录。将测试接入每次发版流程，连续 6 个版本通过全量导入与恢复检查。[源代码](https://github.com/example)
 
-### **城市数据观察**
-- 采集公开的交通、商圈与公共设施数据，完成清洗、地理编码与指标定义；制作交互地图和趋势报告，探索通勤效率、商业分布与城市空间之间的关系。
-- 为数据源建立更新记录和质量检查，处理重复地址、缺失字段及口径差异；将筛选条件、指标解释和数据下载加入报告，使读者能复核结论，并在数据更新后重复完成分析。
+### **城市通勤地图**
+::: row
+数据分析与可视化 · Python / MapLibre || 2023.03 - 2023.12
+:::
+- 整合 12 条地铁线路和 280 个车站的公开时刻表，按 15 分钟划分出发时段。计算从各站出发 45 分钟内可以抵达的车站，支持对比早高峰与平峰。
+- 在换乘时间估算中加入站内步行和候车时间，并用 60 条实测路线校验。模型预测与实测通勤时长之间的绝对误差中位数从 9 分钟降至 4 分钟。
+- 为地图增加无障碍换乘筛选，逐站核对电梯位置和开放时间。将 17 个缺少可靠资料的车站标为待核实，并提供来源链接，方便读者核对和反馈。
+
+### **校园自习室预约**
+::: row
+产品设计 · Figma || 2022.03 - 2022.06
+:::
+- 分析 3 栋教学楼的预约记录，发现有空位却无法预约的主要原因是临时离场后未取消订单。设计到场签到和延时保留功能，为迟到学生提供一次延期机会。
+- 在 2 间自习室试运行 3 周，每日平均释放 26 个闲置座位。根据值班人员反馈增加人工恢复入口，处理因签到设备故障而误取消的预约。
 
 ## 教育经历
 
@@ -41,15 +55,12 @@
 ::: row
 信息管理与信息系统 · 本科 || 2019.09 - 2023.06
 :::
-- 主修数据库、统计学、管理信息系统与人机交互；参与校园创新项目，负责用户调研、原型设计及数据分析。
-- 组织跨专业小组完成信息服务设计课程项目，建立访谈提纲、原型测试和结果整理方法；负责项目汇报及交付文档，说明方案取舍、验证过程与后续改进方向。
+- 修读数据库、应用统计、人机交互与信息检索。毕业设计研究新生如何检索校内办事指南，访谈 20 名新生，整理出常见的口语表达与正式办事名称对照表。
+- 基于访谈结果搭建同义词检索原型，邀请 30 名新生完成 6 项查询任务。加入同义词后，首次查询即找到正确指南的比例从 58% 提升至 81%。
 
 ## 专业技能
 
-产品规划 · 用户研究 · 数据分析 · SQL · Python · Figma · AI应用评测 · 英语工作沟通
-- **工作方法**：把需求背景、使用场景、验收标准与交付范围写入产品文档；使用原型和可用性测试核对方案，结合事件埋点、漏斗及留存分析判断上线后的实际变化。
-- **工程协作**：能够阅读接口文档与数据结构，用SQL核对统计口径，用Python处理样本与评测结果；将模型错误、权限限制和异常流程整理为可复现的问题，协助研发定位并验证修复。
-- **评测与复盘**：根据用户完成任务的过程整理测试样本，对答案质量、来源可核查性和响应速度分别记录；复盘时区分信息缺失、检索偏差与表达不清，将具体案例补入评测集，说明改进建议和后续验收方式。
+产品调研 · 原型设计 · A/B 测试 · 检索评测 · SQL · Python · TypeScript · Figma · 英语工作沟通
 
 ::: page
 
@@ -65,30 +76,44 @@ Product Manager · AI Applications and Developer Tools
 ::: row
 Developer Experience · Product Manager || 2023.07 - Present
 :::
-- **Product strategy**: Owned discovery, roadmap planning, and delivery for enterprise knowledge retrieval and developer collaboration. Interviewed teams of different sizes, defined access controls and source attribution, and built feedback flows to move pilots into regular use.
-- **AI applications**: Designed retrieval-augmented question answering, document summaries, and task assistants. Partnered with researchers to evaluate accuracy, latency, and explainability; analyzed real failure cases to improve retrieval, prompts, and citation presentation.
-- **Delivery and collaboration**: Aligned engineering, design, and customer success on release goals and acceptance criteria. Established launch checklists, issue prioritization, and weekly reviews; maintained product documentation, discovery templates, and training materials.
-- **Enterprise rollout**: Trained pilot teams and documented knowledge-source setup, permissions, and administrator handover. Tracked adoption and support issues, turning recurring questions into documentation and product tasks so new teams could operate independently.
+- **Discovery** — Asked 32 engineers on 6 teams to retrace recent searches for internal docs. Checking API versions took the longest across 90 searches, so the first release prioritized version filters.
+- **Search quality** — Built a set of 480 support questions with sources labeled by document owners. Filtering by product version raised the share of queries with a correct source in the top 5 results from 72% to 86%.
+- **Citations** — Replaced endnotes with inline links to source text and update dates. In a controlled test with 24 engineers, median time to verify a claim fell from 74 to 41 seconds.
+- **Permissions** — Mapped rules for shared files, restricted folders and expired access with engineers. Added 36 checks to every release, including tests for cached excerpts after access was revoked.
+- **Rollout** — Designed a setup guide with indexing progress, failure details and retries for individual files. Of 18 pilot teams, 15 went from authorization to their first search without support.
 
 ### **Apple**
 ::: row
 Services · Product Intern || 2022.09 - 2023.06
 :::
-- **User research**: Studied registration, onboarding, and subscription flows through behavioral analysis, interviews, and usability tests. Produced journey maps, prioritized friction points, proposed interaction improvements, and supported design reviews and acceptance testing.
-- **Data analysis**: Built funnel and retention dashboards, segmented behavior by acquisition source, device, and user group, and contributed to experiment design. Turned analysis and post-launch findings into actionable iteration proposals for the product team.
+- **User research** — Observed 16 new users start a trial. After 11 went back to check the first billing date, designed a timeline showing the trial end date and first charge before confirmation.
+- **Experiment design** — Ran a 4-week randomized trial with the data team. The timeline raised trial signups from 41% to 46%, while first-day cancellations held at 3%.
+- **Data quality** — Matched clicks to orders in SQL and traced inflated counts on some devices to duplicate events on slow networks. Deduplicated by order ID and corrected 8 weeks of reports.
 
 ## Projects
 
-### **Open Productivity Toolkit**
+### **Open Source Notebook**
 ::: row
 Independent Developer · TypeScript / Python || 2024.01 - Present
 :::
-- Built a personal information organizer with task tracking, full-text search, tags, and automatic archiving. Provided CLI and web interfaces so users could record and retrieve information across different workflows.
-- Added bulk imports, backups, and plugin APIs; maintained setup guides, example projects, automated checks, and release workflows. Used community feedback to resolve edge cases and improve reliability. [GitHub](https://github.com/example)
+- Built a CLI and web editor with a shared local index for searching Markdown notes by tag, date and text. Incremental indexing cut startup time for 10,000 notes from 8.2 to 1.4 seconds.
+- Designed an import preview that flags filename conflicts and broken links. An undo log lets users recover individual overwritten notes while keeping files added after import.
+- Added 42 tests for path differences across platforms, Chinese filenames and nested folders based on community reports. Integrated full import and restore checks into releases, with 6 consecutive passes. [Code](https://github.com/example)
 
-### **Urban Data Explorer**
-- Collected public transport, business district, and facility data; cleaned records, geocoded locations, and defined comparable indicators. Built interactive maps and trend reports to investigate commuting efficiency, commercial distribution, and urban spatial patterns.
-- Added update logs and quality checks for duplicate addresses, missing fields, and inconsistent definitions. Included filters, metric explanations, and downloads so readers could verify findings and repeat analyses after data updates.
+### **Urban Commute Map**
+::: row
+Data Analysis and Visualization · Python / MapLibre || 2023.03 - 2023.12
+:::
+- Combined public schedules for 280 stations on 12 subway lines. Calculated destinations within 45 minutes of each station at 15-minute departure intervals to compare morning peak and off-peak travel.
+- Added walking and waiting times to transfer estimates. On 60 timed routes, the median absolute error between predicted and observed travel times fell from 9 to 4 minutes.
+- Added an accessible transfer filter and checked elevator locations and hours at each station. Flagged 17 stations with incomplete data and linked to sources for review and feedback.
+
+### **Campus Study Room Booking**
+::: row
+Product Design · Figma || 2022.03 - 2022.06
+:::
+- Analyzed bookings in 3 buildings. Most seats that were booked but empty belonged to students who left without canceling. Designed a check-in flow with a one-time extension for late arrivals.
+- A 3-week pilot in 2 rooms freed 26 seats per day on average. Based on staff feedback, added a manual way to restore bookings canceled by faulty check-in equipment.
 
 ## Education
 
@@ -96,12 +121,9 @@ Independent Developer · TypeScript / Python || 2024.01 - Present
 ::: row
 B.Sc. in Information Management and Information Systems || 2019.09 - 2023.06
 :::
-- Coursework: databases, statistics, management information systems, and human-computer interaction. Conducted user research, prototyping, and data analysis for a campus innovation project.
-- Coordinated an interdisciplinary service-design project, documenting interviews, prototype tests, tradeoffs, validation findings, and next steps for the final presentation and handover.
+- Studied databases, applied statistics, HCI and information retrieval. For a thesis on campus guide searches, interviewed 20 first-year students to match informal phrases to official service names.
+- Built a synonym search prototype and asked 30 first-year students to complete 6 tasks. Adding synonyms raised the share of searches that found the right guide on the first try from 58% to 81%.
 
 ## Skills
 
-Product Strategy · User Research · Data Analysis · SQL · Python · Figma · AI Evaluation · Professional English
-- **Product methods**: Document use cases and acceptance criteria; validate prototypes through usability tests and assess releases with funnel and retention analysis.
-- **Engineering collaboration**: Read API and data specifications, verify metrics with SQL, and process evaluation samples with Python. Reproduce model, permission, and workflow errors and validate fixes.
-- **Evaluation and reviews**: Record task-based samples, answer quality, source verification, and latency. Separate missing information, retrieval errors, and unclear responses; add cases to evaluations and define follow-up acceptance checks.
+Product Research · Prototyping · A/B Testing · Search Evaluation · SQL · Python · TypeScript · Figma · Professional English

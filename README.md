@@ -1,7 +1,7 @@
 # 纸页简历 / Paper Resume
 
-> Local Markdown resume editor with deterministic one-page layout and agent collaboration.  
-> 本地 Markdown 简历编辑器与单页排版工具：双栏实时预览真实 PDF 分页，自适应排版收敛至单页，支持 Agent 通过 CLI 协同润色与调整。
+> Local Markdown resume editor with PDF preview and agent collaboration.
+> 本地 Markdown 简历编辑器，支持直接改写正文、查看 PDF 分页、自动排版和 Agent 协作。
 
 [简体中文](#简体中文) · [English](#english)
 
@@ -20,7 +20,7 @@
 
 **纸页简历**（“纸页”谐音“职业”）通过以下设计解决上述问题：
 * **结构与版面分离**：经历正文使用纯 Markdown 编写，右侧实时通过内置无头浏览器渲染**真实打印分页**的 PDF；
-* **一键压成一页**：在预设的字号与边距安全边界内，通过确定性算法自适应压缩多余留白，将长经历规范收敛为单页纸简历；
+* **一键排版**会调节字号、间距和页边距。第二页只有少量内容时，尝试合并到一页。较长的简历可以自然分页，保留手动分页与中英双语分节。
 * **原生面向 Agent 设计**：提供配套的 CLI 与 Agent Skill，支持 Codex / Claude 等 Agent 直接读取简历、诊断目标岗位匹配度、润色文字并协同微调排版。
 
 ---
@@ -40,7 +40,20 @@ npm install
 npm start
 ```
 
-服务启动后，浏览器打开 `http://127.0.0.1:8765/index.html`。所有数据均保存在本地，无需注册账号。
+服务启动后，打开 [本地编辑器](http://127.0.0.1:8765/index.html)。简历保存在本机，无需注册。单语转双语时，简历文字会发送至你配置的翻译服务。
+
+#### 从网页开始
+
+- 在[首页](http://127.0.0.1:8765/?view=home)选模板或点「从头写」。第一次修改内容、样式或名称时，系统会新建一份简历并自动保存。只查看或导出 PDF 不会新建简历。
+- 界面默认跟随系统明暗外观。点击顶部的月亮或太阳切换，浏览器会记住你的选择。简历纸面和导出的 PDF 保持原有配色。
+- 点「导入简历」上传 PDF、DOCX、MD、TXT 或 JSON。JSON 支持项目文档和含 `candidate_inputs.profile` 的文本档案。只读取档案正文，忽略投递意向、筛选条件等字段。
+- PDF 优先提取原生文字。有 Swift 工具链和 Vision 的 macOS 设备会对无文字的扫描页尝试本机 OCR。首次识别需要编译组件，可能耗时数十秒。请核对姓名、电话、数字和分栏顺序。其他设备可先把扫描件转为带文字层的 PDF。
+- 模板会参考原 PDF 页数，超页时尝试调整字号和间距。无法在可读字号下合页时，保留内容并提示页数增加。换模板时，在「样式设置」中预览后点「应用模板」。
+- 点击正文即可编辑。点击预览中可识别的文字可以定位到原文，手机号和网址等可点击链接保留原有行为。用「插入」添加章节、列表或分栏。点编辑工具栏右侧的 `</>` 可切换到 Markdown 进行跨段编辑和精细排版。
+- 拖动分隔线调整宽度，双击复位。手机上点「编辑」或「PDF 预览」切换视图。点击顶部名称直接改名，回车或点别处确认，Esc 取消。点左上角箭头返回首页，从「最近编辑」打开之前的简历。
+- 选中文字后按 `⌘` 或 `Ctrl` 加 `B`、`I`、`U`、`K` 可加粗、设斜体、加下划线或插入链接。导出前请替换示例里的所有虚构信息。
+
+查看 [界面设计规范](docs/interface.md) 与 [四份示例](docs/resume-examples.png)。
 
 ---
 
@@ -130,7 +143,7 @@ node cli.js install-agent
 
 ### Overview
 
-`Paper Resume` is a local-first Markdown resume editor designed for deterministic one-page auto-formatting and native AI agent collaboration. It renders exact PDF print previews in real-time, shrinks text margins adaptively to guarantee a single-page fit, and provides a structured CLI for LLM agents (Codex, Claude) to edit, diagnose, and polish resumes in-place.
+`Paper Resume` is a local Markdown resume editor with automatic saving, a paginated PDF preview and a CLI for editing with an agent.
 
 ### Problem Statement & Background
 
@@ -141,7 +154,7 @@ When crafting technical resumes, job seekers frequently face two frustrating wor
 
 **Paper Resume** (named after the Chinese pun "纸页 / 职业" — transforming a career into a single page) solves these challenges:
 * **Separation of Content and Layout**: Write content in pure Markdown while previewing **exact PDF print pagination** rendered live via headless Chromium.
-* **Deterministic Single-Page Compression**: Within configurable safety bounds, automated layout algorithms adaptively compress margins and paragraph gaps to guarantee an elegant single-page fit without arbitrarily deleting content.
+* **Automatic layout** adjusts spacing, margins and type size. It can bring a short overflow back onto the first page while preserving longer resumes and explicit page breaks.
 * **Native AI Agent Collaboration**: Bundles a structured CLI and Agent Skill allowing Codex / Claude to inspect structure, diagnose JD alignment, polish bullet points, and adjust layout atomically.
 
 ---
@@ -161,7 +174,9 @@ npm install
 npm start
 ```
 
-Open `http://127.0.0.1:8765/index.html` in your browser. All documents are stored locally with zero account requirements.
+Open [the local editor](http://127.0.0.1:8765/index.html). Documents stay on your device. Converting a single-language résumé to a bilingual one sends text to your configured translation service.
+
+On the [home page](http://127.0.0.1:8765/?view=home), open a sample, start with an outline or import an existing resume. The first change to a sample or outline creates a copy. Further edits save automatically. Viewing and exporting alone leave the library unchanged. Click the title to rename a document.
 
 ---
 
