@@ -1,37 +1,23 @@
 # 纸页简历 / Paper Resume
 
-> Local Markdown resume editor with PDF preview and agent collaboration.
-> 本地 Markdown 简历编辑器，支持直接改写正文、查看 PDF 分页、自动排版和 Agent 协作。
-
-[简体中文](#简体中文) · [English](#english)
-
----
+[快速开始](#快速开始) · [简历模板](#简历模板) · [English](README.en.md)
 
 <a id="简体中文"></a>
 
-## 简体中文
+在本地编辑 Markdown 简历，左侧写经历，右侧看 PDF 分页。也可以让 Codex 或 Claude 帮你修改。
 
-### 背景与解决的问题
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/editor-dark.png">
+  <img alt="纸页简历编辑器，左侧编辑教育和实习经历，右侧显示带证件照的完整一页 PDF" src="docs/screenshots/editor.png" width="100%">
+</picture>
+</p>
 
-制作高质量技术简历时，求职者通常面临两个突出的排版与协作问题：
+“纸页”与“职业”同音，寓意把职业经历写在一页纸上。
 
-1. **版面微调耗时且容易溢出**：在传统排版软件中，内容稍多两行就会溢出到第二页，手动反复缩减字号、微调行距与边距十分繁琐；
-2. **缺乏与 AI Agent 协同的标准化接口**：借助大模型优化经历时，通常需要将内容反复在聊天窗口与编辑器之间复制粘贴，无法让 Agent 直接基于排版反馈进行结构化润色与原子级调整。
+## 快速开始
 
-**纸页简历**（“纸页”谐音“职业”）通过以下设计解决上述问题：
-* **结构与版面分离**：经历正文使用纯 Markdown 编写，右侧实时通过内置无头浏览器渲染**真实打印分页**的 PDF；
-* **一键排版**会调节字号、间距和页边距。第二页只有少量内容时，尝试合并到一页。较长的简历可以自然分页，保留手动分页与中英双语分节。
-* **原生面向 Agent 设计**：提供配套的 CLI 与 Agent Skill，支持 Codex / Claude 等 Agent 直接读取简历、诊断目标岗位匹配度、润色文字并协同微调排版。
-
----
-
-### 快速开始
-
-#### 环境要求
-* Node.js 22.13+
-* 系统安装有 Chrome 或 Edge 浏览器（用于精准 PDF 打印排版渲染）
-
-#### 安装与本地运行
+安装 Node.js 22.13 或更高版本，并在本机安装 Chrome 或 Edge。
 
 ```sh
 git clone https://github.com/GuanZhengPM/paper-resume.git
@@ -42,26 +28,65 @@ npm start
 
 服务启动后，打开 [本地编辑器](http://127.0.0.1:8765/index.html)。简历保存在本机，无需注册。单语转双语时，简历文字会发送至你配置的翻译服务。
 
-#### 从网页开始
+## 简历模板
 
-- 在[首页](http://127.0.0.1:8765/?view=home)选模板或点「从头写」。第一次修改内容、样式或名称时，系统会新建一份简历并自动保存。只查看或导出 PDF 不会新建简历。
-- 界面默认跟随系统明暗外观。点击顶部的月亮或太阳切换，浏览器会记住你的选择。简历纸面和导出的 PDF 保持原有配色。
-- 点「导入简历」上传 PDF、DOCX、MD、TXT 或 JSON。JSON 支持项目文档和含 `candidate_inputs.profile` 的文本档案。只读取档案正文，忽略投递意向、筛选条件等字段。
-- PDF 优先提取原生文字。有 Swift 工具链和 Vision 的 macOS 设备会对无文字的扫描页尝试本机 OCR。首次识别需要编译组件，可能耗时数十秒。请核对姓名、电话、数字和分栏顺序。其他设备可先把扫描件转为带文字层的 PDF。
-- 模板会参考原 PDF 页数，超页时尝试调整字号和间距。无法在可读字号下合页时，保留内容并提示页数增加。换模板时，在「样式设置」中预览后点「应用模板」。
-- 点击正文即可编辑。点击预览中可识别的文字可以定位到原文，手机号和网址等可点击链接保留原有行为。用「插入」添加章节、列表或分栏。点编辑工具栏右侧的 `</>` 可切换到 Markdown 进行跨段编辑和精细排版。
-- 拖动分隔线调整宽度，双击复位。手机上点「编辑」或「PDF 预览」切换视图。点击顶部名称直接改名，回车或点别处确认，Esc 取消。点左上角箭头返回首页，从「最近编辑」打开之前的简历。
-- 选中文字后按 `⌘` 或 `Ctrl` 加 `B`、`I`、`U`、`K` 可加粗、设斜体、加下划线或插入链接。导出前请替换示例里的所有虚构信息。
+在[首页](http://127.0.0.1:8765/?view=home)选模板，直接把示例改成自己的经历。也可以点「从头写」打开空白提纲，或点「导入简历」上传已有文件。
 
-查看 [界面设计规范](docs/interface.md) 与 [四份示例](docs/resume-examples.png)。
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gallery-dark.png">
+  <img alt="纸页简历首页，包含导入简历、从头写和四种简历模板" src="docs/screenshots/gallery.png" width="100%">
+</picture>
+</p>
+
+**示例 PDF**　[工作与项目](docs/templates/projects.pdf) · [实习与校园](docs/templates/internship.pdf) · [中英双语](docs/templates/bilingual.pdf) · [科研与论文（英文）](docs/templates/academic.pdf)
+
+示例经历均为虚构。双语简历的中英文各占一页。[对比四种版式](docs/resume-examples.png)
+
+## 编辑与导出
+
+- **编辑**　点击正文直接修改。用「插入」添加章节、列表和分栏。点工具栏的 `</>` 切换到 Markdown。选中文字后，按 `⌘` 或 `Ctrl` 加 `B`、`I`、`U`、`K` 可以加粗、设为斜体、加下划线或插入链接。
+- **预览**　点击 PDF 中可识别的文字，定位到对应原文。拖动分隔线调整宽度，双击复位。手机上点「编辑」和「PDF 预览」切换。
+- **排版**　点「一键排版」自动调整字号和间距，长简历会自然分页。在「样式设置」里可以预览新模板，点「应用模板」后生效。核对内容后点「导出 PDF」。
+- **保存**　第一次修改模板或空白提纲时自动新建简历，之后自动保存。只查看和导出不会新建记录。点击顶部名称可改名，回车确认，Esc 取消。返回首页后可从「最近编辑」继续。
+- **外观**　点击月亮或太阳切换深浅色。浏览器会记住你的选择，PDF 纸面保持原有配色。
+
+<details>
+<summary>查看手机端编辑和 PDF 预览</summary>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-edit-dark.png">
+  <img alt="手机编辑视图，直接改写教育经历" src="docs/screenshots/phone-edit.png" width="42%">
+</picture>
+&nbsp;&nbsp;
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-pdf-dark.png">
+  <img alt="手机 PDF 预览，查看完整单页简历" src="docs/screenshots/phone-pdf.png" width="42%">
+</picture>
+</p>
+</details>
+
+<details>
+<summary>导入格式、扫描件与分页</summary>
+
+支持 PDF、DOCX、MD、TXT 和 JSON，单个文件最大 25 MB。JSON 支持项目文档和含 `candidate_inputs.profile` 的档案。导入档案时仅读取正文，忽略投递意向和筛选条件。
+
+PDF 优先提取原生文字。具备 Swift 工具链和 Vision 的 macOS 设备会对无文字的扫描页尝试本机 OCR。首次编译可能耗时数十秒。请核对姓名、电话、数字和分栏顺序。其他设备可先把扫描件转为带文字层的 PDF。
+
+排版时会参考原 PDF 页数。如果调整字号和间距后仍然超页，系统会保留内容并提示页数增加。
+
+</details>
+
+[界面设计规范](docs/interface.md)
 
 ---
 
-### 与 Agent（Codex / Claude）协同使用
+## 与 Agent（Codex / Claude）协同使用
 
-纸页简历提供了结构化的 Agent Skill 接口，实现“页面人工编辑”与“Agent 自动润色”无冲突协作：
+你可以专注于写经历，让 Agent 根据内容选模板，通过 CLI 调整排版。网页和 Agent 编辑同一份文档，遇到版本冲突时会提示。
 
-#### 1. 安装 Agent 技能
+### 1. 安装 Agent 技能
 
 在项目目录中运行：
 
@@ -69,7 +94,7 @@ npm start
 node cli.js install-agent
 ```
 
-#### 2. 典型协同场景
+### 2. 典型协同场景
 
 在 Codex 或对应 Agent 中上传原简历或直接对话：
 
@@ -79,7 +104,7 @@ node cli.js install-agent
 
 ---
 
-### Markdown 语法扩展说明
+## Markdown 语法扩展说明
 
 除支持标准 Markdown（标题、列表、加粗、斜体、超链接）外，纸页简历提供了专门的排版指令：
 
@@ -93,7 +118,7 @@ node cli.js install-agent
 | `::: gap 2mm` | 手动在特定段落间插入固定空白 | 精细控制模块间距 |
 | `::: keep` ... `:::` | 保护块内内容，避免在导出 PDF 时被硬性截断分页 | 保护重要经历完整留在同一页 |
 
-#### 典型经历书写示例
+### 典型经历书写示例
 
 ```markdown
 ::: center
@@ -113,7 +138,7 @@ node cli.js install-agent
 
 ---
 
-### 排版样式配置项
+## 排版样式配置项
 
 | 参数字段 | 可选范围 | 默认值 | 作用说明 |
 | :--- | :--- | :--- | :--- |
@@ -127,11 +152,11 @@ node cli.js install-agent
 
 ---
 
-### 致谢与版本贡献
+## 致谢与版本贡献
 
 纸页简历核心由 [GuanZhengPM](https://github.com/GuanZhengPM/paper-resume) 设计开发；v1.1.0 模板导入增强与双向编辑协同功能由 [Zhoeyi / zaozhiyi](https://github.com/zaozhiyi) 贡献合入。
 
-### License
+## License
 
 [MIT](LICENSE)
 
@@ -141,23 +166,9 @@ node cli.js install-agent
 
 ## English
 
-### Overview
+Edit your resume locally and check the exported PDF as you write. The browser and your agent work on the same Markdown document.
 
-`Paper Resume` is a local Markdown resume editor with automatic saving, a paginated PDF preview and a CLI for editing with an agent.
-
-### Problem Statement & Background
-
-When crafting technical resumes, job seekers frequently face two frustrating workflow hurdles:
-
-1. **Fragile Page-Overflow Formatting**: In standard word processors, an extra sentence often causes awkward overflow onto a second page. Manually tweaking font sizes, line heights, and margins to fit exactly one page is tedious and time-consuming.
-2. **Lack of Standardized AI Collaboration**: While developers increasingly use LLMs (Codex, Claude) to polish resume bullet points, copying text back and forth between chat windows and formatting tools is disjointed. Agents cannot inspect layout constraints or make atomic, structured edits directly to the rendered document.
-
-**Paper Resume** (named after the Chinese pun "纸页 / 职业" — transforming a career into a single page) solves these challenges:
-* **Separation of Content and Layout**: Write content in pure Markdown while previewing **exact PDF print pagination** rendered live via headless Chromium.
-* **Automatic layout** adjusts spacing, margins and type size. It can bring a short overflow back onto the first page while preserving longer resumes and explicit page breaks.
-* **Native AI Agent Collaboration**: Bundles a structured CLI and Agent Skill allowing Codex / Claude to inspect structure, diagnose JD alignment, polish bullet points, and adjust layout atomically.
-
----
+[Illustrated guide](README.en.md) · [Template gallery](#简历模板) · [Sample PDF](docs/templates/internship.pdf)
 
 ### Quick Start
 

@@ -1,26 +1,21 @@
 # Paper Resume / 纸页简历
 
-[中文](README.md)
+[Getting started](#getting-started) · [Template gallery](#template-gallery) · [简体中文](README.md)
 
-## Changes in v1.1.0
+Write on the left and check PDF pages on the right. Codex or Claude can edit the same local Markdown file.
 
-Originally developed by [GuanZhengPM](https://github.com/GuanZhengPM/paper-resume), with these improvements contributed by [Zhoeyi / zaozhiyi](https://github.com/zaozhiyi). This release connects structured template imports, crisp PDF previews with direct image dragging/resizing, and role-aware Codex content consultation on the same editable resume. It adds revision-checked CLI operations and an installable companion skill.
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/editor-dark.png">
+  <img alt="The editor on the left and a complete one-page internship resume with a portrait on the right" src="docs/screenshots/editor.png" width="100%">
+</picture>
+</p>
 
-The pre-change baseline is `e59799b`; the [implementation commit](https://github.com/GuanZhengPM/paper-resume/commit/ae624aaba783d9d7aca713fd05debe1368e2dbe5) retains contributor attribution and was merged through [PR #1](https://github.com/GuanZhengPM/paper-resume/pull/1). The full project documentation and original license are retained below.
-
-Paper Resume is a local resume editor. Content is stored as Markdown. Edit it in the browser or ask your own agent to use the CLI. The preview shows actual PDF pages and uses the same PDF as the download.
-
-The Chinese name, 纸页 (zhiye, “a sheet of paper”), sounds like 职业 (zhiye, “career”). It represents a career story on a one-page resume.
-
-When writing a resume, focus on explaining your experience and results. Your agent can choose a template that suits the content, use the CLI to adjust its layout, and fit it onto one page when needed. Let the agent handle template customization so you can spend your attention on what the resume says.
-
-![Four resume examples](docs/resume-examples.png)
-
-The image shows design examples. See the current template styles and actual pagination in these PDFs: [work and projects](docs/templates/projects.pdf), [internships and campus](docs/templates/internship.pdf), [research and publications](docs/templates/academic.pdf), [Chinese/English](docs/templates/bilingual.pdf). The portrait is a generated fictional character.
+The Chinese name 纸页 (“a sheet of paper”) sounds like 职业 (“career”). Automatic layout adjusts type size, spacing and margins to fit a short overflow onto one page. Longer resumes can span multiple pages.
 
 ## Getting started
 
-Install Node.js 22.13 or later and Chrome or Edge. PDF generation and layout tests require a browser; basic CLI editing does not. Download or clone this repository, then run from its directory:
+Install Node.js 22.13 or later. PDF generation and layout tests also need Chrome or Edge. Download or clone this repository and run these commands in the project directory.
 
 ```sh
 npm install
@@ -38,6 +33,21 @@ The tool searches for Chrome or Edge on Windows and macOS and common Chromium pa
 ```sh
 node cli.js render --browser-path "/path/to/chrome" --output output/preview
 ```
+
+## Template gallery
+
+Pick a sample on the [home page](http://127.0.0.1:8765/?view=home) to start editing. Choose 从头写 for an outline or 导入简历 to upload an existing file. The first edit creates a copy and further changes save automatically.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gallery-dark.png">
+  <img alt="Home page with import, blank outline and four templates for different types of experience" src="docs/screenshots/gallery.png" width="100%">
+</picture>
+</p>
+
+**Sample PDFs**　[Work and projects](docs/templates/projects.pdf) · [Internships and campus](docs/templates/internship.pdf) · [Chinese and English](docs/templates/bilingual.pdf) · [Research and publications](docs/templates/academic.pdf)
+
+The examples use fictional experience and a red panda portrait. The bilingual PDF shows Chinese and English on separate pages. [Compare the four layouts](docs/resume-examples.png)
 
 ## Using Codex
 
@@ -69,9 +79,7 @@ Uploading in the browser imports and lays out the resume; it does not automatica
 
 With no resumes, the app opens the home page. Otherwise a link without a resume ID restores the last edited resume. The brand and logo return to home from the editor and are inactive on home. Starting the server does not create a sample resume.
 
-The gallery offers work/projects, internships/campus activities, research/publications, and Chinese/English samples. Click a sample to edit it immediately, choose “从头写” to open an outline, or import an existing resume. An upload uses your own text. Replace all example content before exporting. Each creation makes a separate document.
-
-Open the [interactive sample](http://127.0.0.1:8765/?view=try) to see the paginated PDF. Viewing or exporting a sample leaves the library unchanged. The first change to the text, style or title creates an independent resume. Further edits save automatically. Use the top-left arrow to return home and find the document under 最近编辑.
+Open the [interactive sample](http://127.0.0.1:8765/?view=try) to see the paginated PDF. Viewing or exporting a sample leaves the library unchanged. After editing, use the top-left arrow to return home and find the document under 最近编辑.
 
 The interface follows the system color scheme until you select a theme using the moon or sun in the top bar. The browser remembers the selection. The PDF and printed page retain their original colors.
 
@@ -88,6 +96,22 @@ The style panel adjusts fonts, line height, margins and spacing. 一键排版 au
 The title defaults to the first heading, usually the person’s name. Click it to edit, then press Enter or click elsewhere to confirm. Escape cancels. A custom title persists when you change the text and appears in the sidebar and PDF filename.
 
 Changes save automatically; browser drafts are restored after refresh. Concurrent CLI/browser edits are checked for conflicts and unsaved drafts are retained. The first PDF starts a background browser; later requests reuse its page and cached results.
+
+<details>
+<summary>Editing and previewing on a phone</summary>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-edit-dark.png">
+  <img alt="Editing the education section on a phone" src="docs/screenshots/phone-edit.png" width="42%">
+</picture>
+&nbsp;&nbsp;
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-pdf-dark.png">
+  <img alt="Viewing the same resume as a full PDF page" src="docs/screenshots/phone-pdf.png" width="42%">
+</picture>
+</p>
+</details>
 
 ## Markdown layout
 
@@ -318,3 +342,9 @@ npm test
 Tests require dependencies and a browser and write fixtures under `tmp/tests/`. Code uses the [MIT license](LICENSE). Fonts and bundled libraries retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Images in the PDF preview can be dragged and resized proportionally using their corner handles. PDF export preserves the saved placement and dimensions. Manual placement may overlap text. Reset restores automatic placement and size. Standalone HTML export uses automatic layout; use PDF to preserve manual image placement.
+
+## Changes in v1.1.0
+
+Originally developed by [GuanZhengPM](https://github.com/GuanZhengPM/paper-resume), with these improvements contributed by [Zhoeyi / zaozhiyi](https://github.com/zaozhiyi). This release connects structured template imports, crisp PDF previews with direct image dragging/resizing, and role-aware Codex content consultation on the same editable resume. It adds revision-checked CLI operations and an installable companion skill.
+
+The pre-change baseline is `e59799b`; the [implementation commit](https://github.com/GuanZhengPM/paper-resume/commit/ae624aaba783d9d7aca713fd05debe1368e2dbe5) retains contributor attribution and was merged through [PR #1](https://github.com/GuanZhengPM/paper-resume/pull/1).
