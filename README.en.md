@@ -2,6 +2,13 @@
 
 [中文](README.md)
 
+Edit text directly on the left and check the exported PDF on the right. Click a passage in the preview to find it in the editor. [Using the page](#using-the-page) covers importing, editing and exporting.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/editor-dark.png">
+  <img src="docs/editor.png" alt="Direct editing and paginated PDF preview">
+</picture>
+
 ## Changes in v1.1.0
 
 Originally developed by [GuanZhengPM](https://github.com/GuanZhengPM/paper-resume), with these improvements contributed by [Zhoeyi / zaozhiyi](https://github.com/zaozhiyi). This release connects structured template imports, crisp PDF previews with direct image dragging/resizing, and role-aware Codex content consultation on the same editable resume. It adds revision-checked CLI operations and an installable companion skill.
@@ -67,9 +74,14 @@ Uploading in the browser imports and lays out the resume; it does not automatica
 
 ## Using the page
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.png">
+  <img src="docs/home.png" alt="Home page with four sample resumes">
+</picture>
+
 With no resumes, the app opens the home page. Otherwise a link without a resume ID restores the last edited resume. The brand and logo return to home from the editor and are inactive on home. Starting the server does not create a sample resume.
 
-The gallery offers work/projects, internships/campus activities, research/publications, and Chinese/English samples. Click a sample to edit it immediately, choose “从头写” to open an outline, or import an existing resume. An upload uses your own text. Replace all example content before exporting. Each creation makes a separate document.
+The gallery offers work/projects, internships/campus activities, research/publications, and Chinese/English samples. Click a sample to edit it immediately, choose “从头写” to open an outline, or import an existing resume. An upload uses your own text. Replace all example content before exporting. Click 导出 PDF to download the previewed PDF.
 
 Open the [interactive sample](http://127.0.0.1:8765/?view=try) to see the paginated PDF. Viewing or exporting a sample leaves the library unchanged. The first change to the text, style or title creates an independent resume. Further edits save automatically. Use the top-left arrow to return home and find the document under 最近编辑.
 

@@ -1,29 +1,21 @@
 # 纸页简历 / Paper Resume
 
-> Local Markdown resume editor with PDF preview and agent collaboration.
-> 本地 Markdown 简历编辑器，支持直接改写正文、查看 PDF 分页、自动排版和 Agent 协作。
+[简体中文](#简体中文) · [English](#english) · [Full English guide](README.en.md)
 
-[简体中文](#简体中文) · [English](#english)
+在本机写简历，左侧直接编辑正文，右侧查看导出 PDF 的实际分页。点击预览中的文字，就能回到对应段落修改。
 
----
+Edit your resume locally and check the actual PDF page breaks as you write. Click text in the preview to jump back to the editor.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/editor-dark.png">
+  <img src="docs/editor.png" alt="纸页简历编辑器，左侧编辑张三的示例简历，右侧显示 PDF 分页">
+</picture>
 
 <a id="简体中文"></a>
 
 ## 简体中文
 
-### 背景与解决的问题
-
-制作高质量技术简历时，求职者通常面临两个突出的排版与协作问题：
-
-1. **版面微调耗时且容易溢出**：在传统排版软件中，内容稍多两行就会溢出到第二页，手动反复缩减字号、微调行距与边距十分繁琐；
-2. **缺乏与 AI Agent 协同的标准化接口**：借助大模型优化经历时，通常需要将内容反复在聊天窗口与编辑器之间复制粘贴，无法让 Agent 直接基于排版反馈进行结构化润色与原子级调整。
-
-**纸页简历**（“纸页”谐音“职业”）通过以下设计解决上述问题：
-* **结构与版面分离**：经历正文使用纯 Markdown 编写，右侧实时通过内置无头浏览器渲染**真实打印分页**的 PDF；
-* **一键排版**会调节字号、间距和页边距。第二页只有少量内容时，尝试合并到一页。较长的简历可以自然分页，保留手动分页与中英双语分节。
-* **原生面向 Agent 设计**：提供配套的 CLI 与 Agent Skill，支持 Codex / Claude 等 Agent 直接读取简历、诊断目标岗位匹配度、润色文字并协同微调排版。
-
----
+“纸页”与“职业”谐音，寓意用一页纸讲清职业经历。你可以直接写正文，也可以切换到 Markdown。需要协作时，Codex、Claude 等 Agent 可以通过 CLI 读取同一份简历，根据内容选模板、调整排版并检查页数。
 
 ### 快速开始
 
@@ -42,16 +34,35 @@ npm start
 
 服务启动后，打开 [本地编辑器](http://127.0.0.1:8765/index.html)。简历保存在本机，无需注册。单语转双语时，简历文字会发送至你配置的翻译服务。
 
-#### 从网页开始
+### 从首页开始
 
-- 在[首页](http://127.0.0.1:8765/?view=home)选模板或点「从头写」。第一次修改内容、样式或名称时，系统会新建一份简历并自动保存。只查看或导出 PDF 不会新建简历。
-- 界面默认跟随系统明暗外观。点击顶部的月亮或太阳切换，浏览器会记住你的选择。简历纸面和导出的 PDF 保持原有配色。
-- 点「导入简历」上传 PDF、DOCX、MD、TXT 或 JSON。JSON 支持项目文档和含 `candidate_inputs.profile` 的文本档案。只读取档案正文，忽略投递意向、筛选条件等字段。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.png">
+  <img src="docs/home.png" alt="首页提供导入简历、从头写和四种简历模板">
+</picture>
+
+打开[首页](http://127.0.0.1:8765/?view=home)，按手头的材料选择起点。
+
+- **想先看效果**，点「工作与项目」「实习与校园」「中英双语」或「科研与论文（英文）」打开示例。也可以[直接试写](http://127.0.0.1:8765/?view=try)。
+- **准备自己写**，点「从头写」打开提纲。试用模板或提纲时，首次修改正文、样式或名称才会创建简历，之后自动保存。只查看或导出不会创建副本。
+- **已有简历**，点「导入简历」，选择不超过 25 MB 的 PDF、DOCX、MD、TXT 或 JSON。JSON 支持项目文档和含 `candidate_inputs.profile` 的文本档案。导入档案时只读取正文，忽略投递意向和筛选条件。
+
+<details>
+<summary>导入扫描件、核对页数与更换模板</summary>
+
 - PDF 优先提取原生文字。有 Swift 工具链和 Vision 的 macOS 设备会对无文字的扫描页尝试本机 OCR。首次识别需要编译组件，可能耗时数十秒。请核对姓名、电话、数字和分栏顺序。其他设备可先把扫描件转为带文字层的 PDF。
 - 模板会参考原 PDF 页数，超页时尝试调整字号和间距。无法在可读字号下合页时，保留内容并提示页数增加。换模板时，在「样式设置」中预览后点「应用模板」。
-- 点击正文即可编辑。点击预览中可识别的文字可以定位到原文，手机号和网址等可点击链接保留原有行为。用「插入」添加章节、列表或分栏。点编辑工具栏右侧的 `</>` 可切换到 Markdown 进行跨段编辑和精细排版。
-- 拖动分隔线调整宽度，双击复位。手机上点「编辑」或「PDF 预览」切换视图。点击顶部名称直接改名，回车或点别处确认，Esc 取消。点左上角箭头返回首页，从「最近编辑」打开之前的简历。
-- 选中文字后按 `⌘` 或 `Ctrl` 加 `B`、`I`、`U`、`K` 可加粗、设斜体、加下划线或插入链接。导出前请替换示例里的所有虚构信息。
+
+</details>
+
+### 编辑、排版与导出
+
+1. **改正文**。点左侧文字直接编辑，用「插入」添加章节、列表或分栏。选中文字后按 `⌘` 或 `Ctrl` 加 `B`、`I`、`U`、`K` 可加粗、设斜体、加下划线或插入链接。跨段修改时，点工具栏右侧的 `</>` 切到 Markdown。
+2. **看分页**。点右侧 PDF 中可识别的文字定位原文，电话和网址等链接仍可打开。拖动分隔线调整两侧宽度，双击复位。手机上点「编辑」或「PDF 预览」切换。
+3. **调版面**。如果第二页只多出几行，点「一键排版」尝试调整字号、间距和页边距。长简历可以自然分页，手动分页和中英分节会保留。需要微调时打开「样式设置」。
+4. **导出 PDF**。替换示例信息，检查联系方式和分页，再点右上角「导出 PDF」。预览和下载使用同一份 PDF。
+
+点击顶部名称改名，回车或点别处确认，Esc 取消。点左上角返回首页，从「最近编辑」继续。界面默认跟随系统，点月亮或太阳切换明暗，浏览器会记住选择。纸面和 PDF 配色保持不变。
 
 查看 [界面设计规范](docs/interface.md) 与 [四份示例](docs/resume-examples.png)。
 
@@ -141,23 +152,7 @@ node cli.js install-agent
 
 ## English
 
-### Overview
-
-`Paper Resume` is a local Markdown resume editor with automatic saving, a paginated PDF preview and a CLI for editing with an agent.
-
-### Problem Statement & Background
-
-When crafting technical resumes, job seekers frequently face two frustrating workflow hurdles:
-
-1. **Fragile Page-Overflow Formatting**: In standard word processors, an extra sentence often causes awkward overflow onto a second page. Manually tweaking font sizes, line heights, and margins to fit exactly one page is tedious and time-consuming.
-2. **Lack of Standardized AI Collaboration**: While developers increasingly use LLMs (Codex, Claude) to polish resume bullet points, copying text back and forth between chat windows and formatting tools is disjointed. Agents cannot inspect layout constraints or make atomic, structured edits directly to the rendered document.
-
-**Paper Resume** (named after the Chinese pun "纸页 / 职业" — transforming a career into a single page) solves these challenges:
-* **Separation of Content and Layout**: Write content in pure Markdown while previewing **exact PDF print pagination** rendered live via headless Chromium.
-* **Automatic layout** adjusts spacing, margins and type size. It can bring a short overflow back onto the first page while preserving longer resumes and explicit page breaks.
-* **Native AI Agent Collaboration**: Bundles a structured CLI and Agent Skill allowing Codex / Claude to inspect structure, diagnose JD alignment, polish bullet points, and adjust layout atomically.
-
----
+Paper Resume stores your content as Markdown. Edit the text directly or use the CLI with an agent such as Codex or Claude to choose a template, adjust spacing and check the page count.
 
 ### Quick Start
 
@@ -176,7 +171,19 @@ npm start
 
 Open [the local editor](http://127.0.0.1:8765/index.html). Documents stay on your device. Converting a single-language résumé to a bilingual one sends text to your configured translation service.
 
-On the [home page](http://127.0.0.1:8765/?view=home), open a sample, start with an outline or import an existing resume. The first change to a sample or outline creates a copy. Further edits save automatically. Viewing and exporting alone leave the library unchanged. Click the title to rename a document.
+### From a draft to a PDF
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.png">
+  <img src="docs/home.png" alt="Home page with import, outline and four resume templates">
+</picture>
+
+1. On the [home page](http://127.0.0.1:8765/?view=home), [try a sample](http://127.0.0.1:8765/?view=try), start from an outline (从头写) or import a PDF, DOCX, MD, TXT or JSON file up to 25 MB (导入简历). Editing a sample or outline creates a copy on the first change and saves subsequent edits automatically.
+2. Click text to edit it. Use 插入 for sections, lists and columns, or switch to Markdown with `</>` for edits across paragraphs. Click matching text in the PDF to locate its source. On mobile, switch between 编辑 and PDF 预览.
+3. If a few lines spill onto a new page, try 一键排版. It adjusts type size, spacing and margins while preserving explicit page breaks and separate language sections. Open 样式设置 to fine-tune the layout or preview a different template.
+4. Replace the sample details and check the page breaks. Click 导出 PDF to download the PDF shown in the preview. The sun and moon buttons change the interface theme without changing the PDF.
+
+See the [full English guide](README.en.md#using-the-page) for scanned PDFs, keyboard shortcuts and document management.
 
 ---
 
