@@ -582,14 +582,21 @@ async function drawPdf() {
     if (key !== previewKey(id, rev, previewSize())) pendingPreview = true;
     $('preview-status').textContent = '';
   } catch (error) {
-    console.error('PDF preview failed:', error);
-    if (id === activeId && generation === previewGeneration && rev === sync?.getRevision()) {
-      failedPreviewKey = key;
-      $('preview-status').textContent = '预览暂不可用';
-      const loading = $('pdf-pages').querySelector('.preview-loading');
-      $('preview-retry').hidden = false;
-      loading?.remove();
+    const stale =
+      id !== activeId ||
+      generation !== previewGeneration ||
+      rev !== sync?.getRevision() ||
+      error?.message?.includes('预览版本已更新');
+    if (stale) {
+      if (id === activeId && rev !== sync?.getRevision()) pendingPreview = true;
+      return;
     }
+    console.error('PDF preview failed:', error);
+    failedPreviewKey = key;
+    $('preview-status').textContent = '预览暂不可用';
+    const loading = $('pdf-pages').querySelector('.preview-loading');
+    $('preview-retry').hidden = false;
+    loading?.remove();
   } finally {
     $('pdf-pages').setAttribute('aria-busy', 'false');
     previewRunning = false;

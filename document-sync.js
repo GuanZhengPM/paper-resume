@@ -22,7 +22,8 @@ function createDocumentSync({
     stopped = false;
   let unsaved = false,
     invalid = false,
-    sequence = 0;
+    sequence = 0,
+    epoch = 0;
   const equal = (a, b) => JSON.stringify(PaperCore.document(a)) === JSON.stringify(PaperCore.document(b));
 
   async function request(options) {
@@ -42,6 +43,7 @@ function createDocumentSync({
   }
   function offline(error) {
     connected = false;
+    epoch++;
     onError(error);
     onStatus('offline');
   }
@@ -95,6 +97,7 @@ function createDocumentSync({
   async function write() {
     const version = sequence;
     const document = getState();
+    epoch++;
     try {
       const remote = await request({
         method: 'PUT',
@@ -132,9 +135,10 @@ function createDocumentSync({
     // No file exists to watch before a sample is changed.
     if (connected && unsaved) return;
     const before = revision;
+    const beforeEpoch = epoch;
     try {
       const remote = await request();
-      if (stopped || saveTask || paused || conflict || isComposing() || before !== revision) return;
+      if (stopped || saveTask || paused || conflict || isComposing() || before !== revision || beforeEpoch !== epoch) return;
       if (!connected) {
         if (!dirty) return accept(remote);
         // A dropped response can hide a successful write. Reuse the same document

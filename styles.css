@@ -454,10 +454,10 @@ dialog small {margin-top:-10px; color:var(--muted);}
 
 .dialog-notice {font-size:var(--label); color:var(--warning);}
 .notice {
-  position:fixed; top:calc(var(--bar) + 12px); left:50%; transform:translateX(-50%);
+  position:fixed; bottom:18px; left:50%; transform:translateX(-50%);
   z-index:10; max-width:calc(100vw - 32px); width:max-content; border:1px solid var(--notice-line); border-radius:var(--radius);
   color:var(--notice-text); background:var(--notice); box-shadow:0 4px 24px #253e2420; white-space:pre-wrap;
-  font-size:var(--label); padding:12px 18px; max-height:50vh; overflow:auto; overflow-wrap:anywhere;
+  font-size:var(--label); padding:12px 18px; max-height:40vh; overflow:auto; overflow-wrap:anywhere;
 }
 .notice button {font-size:var(--label); margin-left:8px;}
 #notice {cursor:pointer;}
